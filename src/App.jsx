@@ -1,113 +1,59 @@
-import { useState } from 'react';
-import Tarjeta from './Tarjeta';
-import CardCustomizer from './components/CardCustomizer';
-import { PROFILE_PRESETS } from './data/presets';
-import './App.css';
-
-function toFormState(preset) {
-  return {
-    nombre: preset.nombre,
-    profesion: preset.profesion,
-    mensaje: preset.mensaje,
-    ubicacion: preset.ubicacion,
-    correo: preset.correo,
-    github: preset.github,
-    habilidadesTexto: preset.habilidades.join(', '),
-    disponible: preset.disponible,
-    tema: preset.tema,
-  };
-}
-
-function parseSkills(text) {
-  return text
-    .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
-}
+import React, { useState, useEffect, useMemo } from 'react';
 
 function App() {
-  const [cardData, setCardData] = useState(() => toFormState(PROFILE_PRESETS[0]));
-  const [oscuro, setOscuro] = useState(false);
+  const [tareas, setTareas] = useState([]);
+  const [nuevaTarea, setNuevaTarea] = useState('');
+  const [duracion, setDuracion] = useState('');
 
-  function handleFieldChange(field, value) {
-    setCardData((prev) => ({ ...prev, [field]: value }));
-  }
+  const calcularTiempoTotal = useMemo(() => {
+    console.log("Calculando tiempo total...");
+    return tareas.reduce((total, tarea) => total + tarea.duracion, 0);
+  }, [tareas]);
 
-  function handleSelectPreset(preset) {
-    setCardData(toFormState(preset));
-  }
+  useEffect(() => {
+    document.title = `Total: ${calcularTiempoTotal} minutos`;
+  }, [tareas, calcularTiempoTotal]);
 
-  function handleReset() {
-    setCardData(toFormState(PROFILE_PRESETS[0]));
-    setOscuro(false);
-  }
-
-  const habilidades = parseSkills(cardData.habilidadesTexto);
+  const agregarTarea = () => {
+    if (nuevaTarea && duracion) {
+      const nuevaTareaObj = {
+        nombre: nuevaTarea,
+        duracion: parseInt(duracion)
+      };
+      setTareas([...tareas, nuevaTareaObj]);
+      setNuevaTarea('');
+      setDuracion('');
+    }
+  };
 
   return (
-    <main className="app-shell">
-      <header className="app-header">
-        <span className="eyebrow">Workshop · Intro a React & JSX</span>
-        <h1>Tarjeta de Presentación</h1>
-        <p className="app-subtitle">
-          Componentes funcionales reutilizables, props dinámicas y experimentación en vivo.
-        </p>
-      </header>
-
-      <section className="playground" aria-label="Área interactiva">
-        <div className="preview-stage">
-          <Tarjeta
-            nombre={cardData.nombre}
-            profesion={cardData.profesion}
-            mensaje={cardData.mensaje}
-            ubicacion={cardData.ubicacion}
-            correo={cardData.correo}
-            github={cardData.github}
-            habilidades={habilidades}
-            disponible={cardData.disponible}
-            tema={cardData.tema}
-            oscuro={oscuro}
-          />
-        </div>
-
-        <CardCustomizer
-          cardData={cardData}
-          onFieldChange={handleFieldChange}
-          onSelectPreset={handleSelectPreset}
-          oscuro={oscuro}
-          onToggleOscuro={setOscuro}
-          onReset={handleReset}
+    <div>
+      <h1>Contador de Tareas</h1>
+      <div>
+        <input
+          type="text"
+          value={nuevaTarea}
+          onChange={(e) => setNuevaTarea(e.target.value)}
+          placeholder="Nombre de la tarea"
         />
-      </section>
+        <input
+          type="number"
+          value={duracion}
+          onChange={(e) => setDuracion(e.target.value)}
+          placeholder="Duración en minutos"
+        />
+        <button onClick={agregarTarea}>Agregar tarea</button>
+      </div>
 
-      <section className="gallery-section" aria-label="Ejemplos de reutilización">
-        <div className="gallery-header">
-          <h2>Componentes reutilizables en acción</h2>
-          <p>
-            Mismo componente <code>&lt;Tarjeta /&gt;</code> renderizado con distintas props y en modo
-            estático por defecto.
-          </p>
-        </div>
+      <h2>Tareas</h2>
+      <ul>
+        {tareas.map((tarea, index) => (
+          <li key={index}>{tarea.nombre}: {tarea.duracion} minutos</li>
+        ))}
+      </ul>
 
-        <div className="gallery-grid">
-          <Tarjeta />
-          {PROFILE_PRESETS.slice(1).map((preset) => (
-            <Tarjeta
-              key={preset.id}
-              nombre={preset.nombre}
-              profesion={preset.profesion}
-              mensaje={preset.mensaje}
-              ubicacion={preset.ubicacion}
-              correo={preset.correo}
-              github={preset.github}
-              habilidades={preset.habilidades}
-              disponible={preset.disponible}
-              tema={preset.tema}
-            />
-          ))}
-        </div>
-      </section>
-    </main>
+      <h3>Total de tiempo: {calcularTiempoTotal} minutos</h3>
+    </div>
   );
 }
 
