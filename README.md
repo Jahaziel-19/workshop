@@ -1,16 +1,25 @@
-# React + Vite
+# Workshop: Tarjeta de Presentación con React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Proyecto desarrollado con **React** y **Vite** para practicar la creación de componentes funcionales, el uso de JSX, el paso de `props` y el manejo de estado con `useState`.
 
-Currently, two official plugins are available:
+## Evolución del proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Solución base del taller**: Implementación inicial del componente estático `Tarjeta` (`src/Tarjeta.jsx`) integrado en `src/App.jsx` mostrando nombre, profesión y mensaje de presentación.
+2. **Extensión interactiva y componentes personalizados**:
+   - `Avatar`: genera iniciales automáticamente a partir del nombre e indica disponibilidad.
+   - `SkillBadgeList`: renderiza habilidades dinámicas con `.map()` en JSX.
+   - `ContactActions`: incluye contador de recomendaciones, copia de correo al portapapeles y vista frontal/trasera de la tarjeta.
+   - `CardCustomizer`: editor en vivo para probar distintos perfiles, temas de color, habilidades y modo oscuro.
 
-## React Compiler
+## Ejecutar en local
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+## Scripts disponibles
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `npm run dev` — inicia el servidor de desarrollo de Vite
+- `npm run build` — genera el bundle de producción en `dist/`
+- `npm run lint` — ejecuta `oxlint` sobre el código fuente

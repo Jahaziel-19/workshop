@@ -1,0 +1,65 @@
+export const CARD_THEMES = {
+  indigo: {
+    label: 'Índigo',
+    accent: '#4f46e5',
+    accentSoft: 'rgba(79, 70, 229, 0.12)',
+    gradient: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+  },
+  emerald: {
+    label: 'Esmeralda',
+    accent: '#059669',
+    accentSoft: 'rgba(5, 150, 105, 0.12)',
+    gradient: 'linear-gradient(135deg, #059669 0%, #0d9488 100%)',
+  },
+  coral: {
+    label: 'Coral',
+    accent: '#e11d48',
+    accentSoft: 'rgba(225, 29, 72, 0.12)',
+    gradient: 'linear-gradient(135deg, #e11d48 0%, #f97316 100%)',
+  },
+  amber: {
+    label: 'Ámbar',
+    accent: '#d97706',
+    accentSoft: 'rgba(217, 119, 6, 0.14)',
+    gradient: 'linear-gradient(135deg, #d97706 0%, #ea580c 100%)',
+  },
+};
+
+export const PROFILE_PRESETS = [
+  {
+    id: 'ana',
+    nombre: 'Ana Pérez',
+    profesion: 'Desarrolladora Web',
+    mensaje: '¡Bienvenido a mi tarjeta de presentación! Construyendo interfaces claras y accesibles con React.',
+    ubicacion: 'Ciudad de México, MX',
+    correo: 'ana.perez@ejemplo.dev',
+    github: 'github.com/anaperez-dev',
+    habilidades: ['React', 'JavaScript', 'CSS', 'Vite'],
+    disponible: true,
+    tema: 'indigo',
+  },
+  {
+    id: 'carlos',
+    nombre: 'Carlos Mendoza',
+    profesion: 'Diseñador UX/UI',
+    mensaje: 'Transformo ideas complejas en experiencias digitales simples y memorables.',
+    ubicacion: 'Bogotá, CO',
+    correo: 'carlos.mendoza@ejemplo.dev',
+    github: 'github.com/cmendoza-ux',
+    habilidades: ['Figma', 'Design Systems', 'Prototipado', 'HTML/CSS'],
+    disponible: true,
+    tema: 'emerald',
+  },
+  {
+    id: 'sofia',
+    nombre: 'Sofía Ramírez',
+    profesion: 'Ingeniera Frontend',
+    mensaje: 'Apasionada por el rendimiento web, los componentes reutilizables y el código limpio.',
+    ubicacion: 'Monterrey, MX',
+    correo: 'sofia.ramirez@ejemplo.dev',
+    github: 'github.com/sofiaramirez',
+    habilidades: ['React', 'TypeScript', 'Testing', 'Accesibilidad'],
+    disponible: false,
+    tema: 'coral',
+  },
+];
